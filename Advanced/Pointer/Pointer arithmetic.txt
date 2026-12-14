@@ -1,0 +1,45 @@
+# Pointer Arithmetic in C
+
+## Definition
+Pointer arithmetic allows us to move a pointer between memory locations based on the size of its data type.
+
+## Operations
+- `ptr++` – Moves to the next element.
+- `ptr--` – Moves to the previous element.
+- `ptr + n` – Moves forward by n elements.
+- `ptr - n` – Moves backward by n elements.
+
+## Important Point
+Pointer arithmetic depends on the data type size.
+
+Example:
+- `int *ptr` – Usually moves 4 bytes per increment.
+- `char *ptr` – Moves 1 byte per increment.
+
+## Key Points
+- Pointers should remain within the same array or one position past its end.
+- Dereferencing an invalid pointer causes undefined behavior.
+- Pointer arithmetic is commonly used in arrays and embedded memory access.
+
+
+code:
+#include <stdio.h>
+
+int main(void)
+{
+    int arr[3] = {10, 20, 30};
+
+    int *ptr = arr;
+
+    printf("First value: %d\n", *ptr);
+
+    ptr++;
+
+    printf("Second value: %d\n", *ptr);
+
+    ptr++;
+
+    printf("Third value: %d\n", *ptr);
+
+    return 0;
+}
