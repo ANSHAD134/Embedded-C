@@ -1,0 +1,48 @@
+# Pointer to Pointer in C
+
+## Definition
+A pointer to pointer is a variable that stores the address of another pointer.
+
+## Syntax
+```c
+data_type **pointer_name;
+```
+
+## Example
+```c
+int a = 100;
+int *ptr = &a;
+int **pptr = &ptr;
+```
+
+## Important Operators
+- `&ptr` – Address of pointer.
+- `*pptr` – Accesses the pointer `ptr`.
+- `**pptr` – Accesses the original variable value.
+
+## Key Points
+- A pointer to pointer stores another pointer's address.
+- `*` is used to dereference one pointer level.
+- `**` is used to dereference two pointer levels.
+
+code:
+#include <stdio.h>
+
+int main(void)
+{
+    int a = 100;
+
+    int *ptr = &a;
+
+    int **pptr = &ptr;
+
+    printf("Value of a: %d\n", a);
+    printf("Value using ptr: %d\n", *ptr);
+    printf("Value using pptr: %d\n", **pptr);
+
+    **pptr = 200;
+
+    printf("Updated value: %d\n", a);
+
+    return 0;
+}
