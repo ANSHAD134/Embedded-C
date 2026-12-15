@@ -1,0 +1,95 @@
+# Void Pointers in C
+
+## 1. Definition
+A void pointer (`void *`) is a generic pointer that can store the address of any object data type.
+
+It is also known as a generic pointer.
+
+## 2. Why Do We Use Void Pointers?
+- To create generic functions.
+- To handle different data types using a common pointer.
+- To support dynamic memory allocation.
+- To develop reusable libraries and APIs.
+
+## 3. Syntax
+
+```c
+void *ptr;
+```
+
+## 4. How Does It Work?
+- A void pointer can store the address of different object types.
+- It cannot be directly dereferenced.
+- It must be converted to an appropriate pointer type before dereferencing.
+- Pointer arithmetic is not permitted on `void *` in standard C.
+
+## 5. Advantages
+- Supports generic programming.
+- Improves code reusability.
+- Useful in dynamic memory allocation.
+- Allows generic data handling.
+
+## 6. Where Is It Used?
+
+| Application | Usage |
+|---|---|
+| `malloc()` | Returns dynamically allocated memory |
+| Generic Functions | Handles different data types |
+| FreeRTOS | Passes user-defined task parameters |
+| Callback Functions | Passes application-specific data |
+| Standard Libraries | Generic memory operations |
+
+## 7. Example
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int a = 100;
+
+    void *ptr = &a;
+
+    printf("Value: %d\n", *(int *)ptr);
+
+    return 0;
+}
+```
+
+Output:
+```text
+Value: 100
+```
+
+## 8. Limitations
+- Cannot be directly dereferenced.
+- Requires appropriate type conversion.
+- Incorrect casting can cause undefined behavior.
+- No standard pointer arithmetic.
+
+## 9. Key Takeaway
+Void pointers provide generic memory access and are useful in reusable C functions, dynamic memory allocation and embedded software APIs.
+
+
+code:
+#include <stdio.h>
+
+int main(void)
+{
+    int a = 100;
+    float b = 25.5f;
+    char c = 'A';
+
+    void *ptr;
+
+    ptr = &a;
+    printf("Integer: %d\n", *(int *)ptr);
+
+    ptr = &b;
+    printf("Float: %.2f\n", *(float *)ptr);
+
+    ptr = &c;
+    printf("Character: %c\n", *(char *)ptr);
+
+    return 0;
+}
