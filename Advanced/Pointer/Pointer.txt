@@ -47,3 +47,51 @@ int main(void)
 
     return 0;
 }
+
+Advantages
+
+Direct memory access.
+
+Efficient memory handling.
+
+Reduced data copying.
+
+Supports dynamic memory allocation.
+
+Useful for hardware-level programming.
+
+
+
+Where Are Pointers Used?
+
+Application
+
+Usage
+
+Embedded C
+
+Hardware register access
+
+STM32
+
+Peripheral register control
+
+UART
+
+Data buffer management
+
+SPI / I2C
+
+Data transfer
+
+FreeRTOS
+
+Task parameters and data handling
+
+C Programming
+
+Arrays, strings and structures
+
+Memory Management
+
+Dynamic allocation
