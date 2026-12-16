@@ -1,0 +1,110 @@
+# Const Pointers in C
+
+## 1. What Is const?
+
+The `const` keyword prevents modification of an object through a particular access path.
+
+When used with pointers, its position determines whether the pointed-to data, the pointer itself, or both are restricted.
+
+## 2. Pointer to Constant
+
+### Syntax
+```c
+const int *ptr;
+```
+
+- The value cannot be modified through `ptr`.
+- The pointer can point to another variable.
+- The original variable may still be modified through another valid access path if it is not itself declared `const`.
+
+Example:
+```c
+int a = 10;
+int b = 20;
+
+const int *ptr = &a;
+
+ptr = &b;       // Allowed
+// *ptr = 30;   // Not allowed
+```
+
+## 3. Constant Pointer
+
+### Syntax
+```c
+int *const ptr = &a;
+```
+
+- The pointer cannot point to another address.
+- The value can be modified through the pointer.
+- The pointer must be initialized when declared.
+
+Example:
+```c
+int a = 10;
+
+int *const ptr = &a;
+
+*ptr = 50;      // Allowed
+// ptr = &b;    // Not allowed
+```
+
+## 4. Constant Pointer to Constant
+
+### Syntax
+```c
+const int *const ptr = &a;
+```
+
+- The pointer cannot point to another address.
+- The value cannot be modified through the pointer.
+- Initialization is required at declaration.
+
+Example:
+```c
+int a = 10;
+
+const int *const ptr = &a;
+
+// *ptr = 50;   // Not allowed
+// ptr = &b;    // Not allowed
+```
+
+## 5. Comparison
+
+| Type | Change pointed value through pointer? | Change pointer address? |
+|---|---|---|
+| `const int *ptr` | No | Yes |
+| `int *const ptr` | Yes | No |
+| `const int *const ptr` | No | No |
+
+## 6. Advantages
+
+- Prevents accidental modification of data.
+- Improves code safety and readability.
+- Helps define clear function interfaces.
+- Makes firmware easier to maintain.
+
+## 7. Embedded Systems Applications
+
+| Application | Usage |
+|---|---|
+| Sensor Data | Read-only access to data |
+| Lookup Tables | Prevent accidental modification |
+| Function Parameters | Protect input data |
+| Configuration Data | Restrict unintended changes |
+| Driver APIs | Define read-only interfaces |
+
+## 8. Important Note
+
+`const` does not automatically make a variable physically read-only.
+
+It restricts modification through the relevant C access path. It is not a substitute for `volatile` when accessing hardware registers or memory that can change independently.
+
+## 9. Key Takeaway
+
+The position of `const` determines what cannot be changed:
+
+- Before the data type: pointed-to value is protected.
+- After `*`: pointer itself is protected.
+- On both sides: both are protected.
