@@ -108,3 +108,32 @@ The position of `const` determines what cannot be changed:
 - Before the data type: pointed-to value is protected.
 - After `*`: pointer itself is protected.
 - On both sides: both are protected.
+
+
+code:
+#include <stdio.h>
+
+int main(void)
+{
+    int a = 10;
+    int b = 20;
+
+    // Pointer to constant
+    const int *ptr1 = &a;
+    ptr1 = &b;
+
+    printf("Pointer to constant: %d\n", *ptr1);
+
+    // Constant pointer
+    int *const ptr2 = &a;
+    *ptr2 = 50;
+
+    printf("Constant pointer: %d\n", a);
+
+    // Constant pointer to constant
+    const int *const ptr3 = &b;
+
+    printf("Constant pointer to constant: %d\n", *ptr3);
+
+    return 0;
+}
