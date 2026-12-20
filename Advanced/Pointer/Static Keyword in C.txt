@@ -1,0 +1,79 @@
+# Static Keyword in C
+
+## 1. Definition
+
+The `static` keyword controls the lifetime and visibility of variables and functions.
+
+## 2. Static Local Variable
+
+- Retains its value between function calls.
+- Initialized only once.
+- Lifetime lasts throughout program execution.
+- Default initial value is zero if not explicitly initialized.
+
+```c
+void counter(void)
+{
+    static int count = 0;
+    count++;
+
+    printf("%d\n", count);
+}
+```
+
+Output after three calls:
+```text
+1
+2
+3
+```
+
+## 3. Static Global Variable
+
+- Accessible only within the same source file.
+- Has static storage duration.
+- Useful for restricting access to internal variables.
+
+```c
+static int sensor_value = 100;
+```
+
+## 4. Static Function
+
+- Can only be called within the same source file.
+- Prevents external files from accessing the function by name.
+
+```c
+static void read_sensor(void)
+{
+    // Sensor reading logic
+}
+```
+
+## 5. Embedded Systems Applications
+
+| Application | Usage |
+|---|---|
+| Counters | Retain values between function calls |
+| State Machines | Maintain internal states |
+| Driver Modules | Hide internal variables and functions |
+| Interrupt-related logic | Maintain persistent state |
+
+## 6. Advantages
+
+- Preserves values between function calls.
+- Controls visibility between source files.
+- Helps implement module-level data protection.
+- Avoids repeatedly initializing persistent local state.
+
+## 7. Important Note
+
+`static` does not automatically make a variable thread-safe or safe to access from an ISR.
+
+Shared variables may require synchronization or appropriate `volatile` usage depending on the situation.
+
+## 8. Key Takeaway
+
+- Static local variable: retains its value between function calls.
+- Static global variable: visible only within its source file.
+- Static function: callable only within its source file.
