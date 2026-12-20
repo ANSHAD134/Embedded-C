@@ -77,3 +77,6 @@ Shared variables may require synchronization or appropriate `volatile` usage dep
 - Static local variable: retains its value between function calls.
 - Static global variable: visible only within its source file.
 - Static function: callable only within its source file.
+
+code:
+
